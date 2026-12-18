@@ -1,0 +1,36 @@
+modules:
+  jira:issuePanel:
+    - key: handoverlens-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: HandoverLens — SBAR readiness
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:globalPage:
+    - key: handoverlens-board
+      resource: board
+      resolver:
+        function: resolver
+      render: native
+      title: HandoverLens Board
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+  - key: board
+    path: src/frontend/board.jsx
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - storage:app
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/43620f8d-4c5c-43b0-8b10-b633f0204455
