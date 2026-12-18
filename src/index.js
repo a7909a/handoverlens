@@ -1,6 +1,13 @@
-import Resolver from '@forge/resolver';
-import api, { route } from '@forge/api';
+import ResolverModule from '@forge/resolver';
+import apiModule, { route } from '@forge/api';
 import { kvs as storage } from '@forge/kvs';
+
+// @forge/resolver and @forge/api ship CommonJS with exports.default; under
+// ESM/webpack interop the default import can be the namespace object
+// ({ default: ... }) rather than the class/API itself, which made
+// `new Resolver()` throw "out_namespaceObject is not a constructor".
+const Resolver = ResolverModule?.default ?? ResolverModule;
+const api = apiModule?.asUser ? apiModule : apiModule?.default ?? apiModule;
 import { scoreIssue, buildHandoverNote, noteToAdf, SBAR_CHECKLIST } from './lib/scoring.js';
 
 const resolver = new Resolver();
